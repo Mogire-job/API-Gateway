@@ -1,0 +1,12 @@
+server:
+  port: 8070
+
+spring:
+  application:
+    name: wallet-demo-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info

@@ -1,0 +1,4 @@
+com\demo\wallet\config\RestTemplateConfig.class
+com\demo\wallet\service\OnboardingClientService.class
+com\demo\wallet\WalletDemoApplication.class
+com\demo\wallet\controller\WalletController.class
