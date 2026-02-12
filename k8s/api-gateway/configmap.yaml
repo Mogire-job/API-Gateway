@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+  labels:
+    app: api-gateway
+data:
+  application.yml: |
+    spring:
+      application:
+        name: api-gateway
+      cloud:
+        gateway:
+          routes:
+            - id: onboarding-service
+              uri: http://onboarding-service:8081
+              predicates:
+                - Path=/api/onboarding/**
+              filters:
+                - StripPrefix=1
+
+            - id: wallet-service
+              uri: http://wallet-service:8070
+              predicates:
+                - Path=/api/wallet/**
+              filters:
+                - StripPrefix=1
+
+    server:
+      port: 8080
+      compression:
+        enabled: true
+        min-response-size: 1024
+
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health, info, metrics
+      endpoint:
+        health:
+          show-details: when-authorized
+          probes:
+            enabled: true
+      health:
+        livenessState:
+          enabled: true
+        readinessState:
+          enabled: true
